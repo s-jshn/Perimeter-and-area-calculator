@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <math.h>
+#define PI 3.14
+int main(void){
+    float r, a, b, P, S;
+    int option;
+    do{
+        printf("\n1. Circle\n2. Rectangle, sqare\n3. Equilateral triangle\n4. Quit\nChoose your option: ");
+        scanf("%d", &option);
+        switch(option){
+            case 1:
+                printf("\nEnter the radius length: ");
+                scanf("%f", &r);
+                P=2*PI*r;
+                S=PI*pow(r,2);
+                printf("\tPerimeter=%.2f\n\tArea=%.2f\n", P, S);
+                break;
+            case 2:
+                printf("\nEnter the length of the sides(a b): ");
+                scanf("%f%f", &a, &b);
+                P=2*(a+b);
+                S=a*b;
+                printf("\tPerimeter=%.2f\n\tArea=%.2f\n", P, S);
+                break;
+            case 3:
+                printf("\nEnter the side length: ");
+                scanf("%f", &a);
+                P=a*3;
+                S=(pow(a,2)*sqrt(3))/4;
+                printf("\tPerimeter=%.2f\n\tArea=%.2f\n", P, S);
+                break;
+            case 4:
+                printf("\nOperation is completed.\n");
+                break;
+            default:
+                printf("\nError. Please enter existing value.\n");
+        }
+    }
+    while (option!=4);
+    return (0);
+}
